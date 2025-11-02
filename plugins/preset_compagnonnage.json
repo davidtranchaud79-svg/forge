@@ -1,0 +1,108 @@
+{
+  "name": "Preset Compagnonnage",
+  "modules": [
+    "reservations",
+    "paiements",
+    "reports",
+    "roles",
+    "multilang",
+    "scanner"
+  ],
+  "blueprint": {
+    "pages": [
+      {
+        "type": "dashboard",
+        "title": "Compagnonnage – Synthèse",
+        "kpis": [
+          "reservations_mois",
+          "encaissements_mois",
+          "soldes_cotis"
+        ]
+      },
+      {
+        "type": "form",
+        "title": "Nouvelle réservation",
+        "target": "Reservations",
+        "fields": [
+          "date",
+          "nom",
+          "email",
+          "type",
+          "nb",
+          "commentaire"
+        ]
+      },
+      {
+        "type": "form",
+        "title": "Bail logement",
+        "target": "Baux",
+        "fields": [
+          "nom",
+          "adresse",
+          "date_debut",
+          "date_fin",
+          "loyer",
+          "caution"
+        ]
+      },
+      {
+        "type": "form",
+        "title": "Cotisation & reçu fiscal",
+        "target": "Cotisations",
+        "fields": [
+          "nom",
+          "montant",
+          "date",
+          "email"
+        ]
+      },
+      {
+        "type": "page",
+        "title": "Scanner",
+        "widget": "barcode"
+      }
+    ],
+    "tables": {
+      "Reservations": {
+        "fields": [
+          "date",
+          "nom",
+          "email",
+          "type",
+          "nb",
+          "commentaire"
+        ]
+      },
+      "Baux": {
+        "fields": [
+          "nom",
+          "adresse",
+          "date_debut",
+          "date_fin",
+          "loyer",
+          "caution"
+        ]
+      },
+      "Cotisations": {
+        "fields": [
+          "nom",
+          "montant",
+          "date",
+          "email"
+        ]
+      }
+    },
+    "actions": [
+      {
+        "when": "Cotisations.create",
+        "do": "generatePDF",
+        "template": "recu_fiscal"
+      },
+      {
+        "when": "Baux.create",
+        "do": "generatePDF",
+        "template": "bail_modele"
+      }
+    ]
+  }
+}
